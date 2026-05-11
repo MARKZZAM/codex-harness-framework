@@ -1,0 +1,24 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[features]
+multi_agent = true
+codex_hooks = true
+
+[[hooks.PreToolUse]]
+matcher = "Edit|Write|^apply_patch$"
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = 'bash "$(git rev-parse --show-toplevel)/.codex/hooks/tdd-guard.sh"'
+timeout = 30
+statusMessage = "Checking TDD guard"
+
+[[hooks.PreToolUse]]
+matcher = "^Bash$"
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = 'bash "$(git rev-parse --show-toplevel)/.codex/hooks/commit-check.sh"'
+timeout = 600
+statusMessage = "Running commit checks"

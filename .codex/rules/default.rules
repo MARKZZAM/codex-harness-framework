@@ -1,0 +1,38 @@
+# Block obviously destructive commands in Codex sessions for this repository.
+
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "Use safer targeted file operations instead of recursive force deletion.",
+    match = [
+        "rm -rf build",
+        "rm -rf /tmp/scratch",
+    ],
+    not_match = [
+        "rm file.txt",
+    ],
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--force"],
+    decision = "forbidden",
+    justification = "Force-push can destroy remote history. Use a normal push or ask for explicit approval.",
+    match = [
+        "git push --force origin feat-branch",
+    ],
+    not_match = [
+        "git push origin feat-branch",
+    ],
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Hard reset destroys local changes. Use safer recovery steps instead.",
+    match = [
+        "git reset --hard HEAD~1",
+    ],
+    not_match = [
+        "git reset HEAD~1",
+    ],
+)
