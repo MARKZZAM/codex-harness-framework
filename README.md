@@ -8,6 +8,7 @@ This repository combines:
 - phase/step execution workflow (`phases/`)
 - guardrails for TDD and commits (`.codex/hooks`, `.codex/rules`)
 - a step executor with retries, context carry-over, and automatic status tracking (`scripts/execute.py`)
+- an interactive session harness for the current Codex agent (`scripts/harness.py`)
 
 The goal is to make agent-driven work more predictable: less drift, less hidden context, stronger test discipline, and clearer step-by-step execution.
 
@@ -56,7 +57,7 @@ The phase/step spec itself lives in `.agents/skills/harness-workflow/SKILL.md`. 
 - allowed status values: `pending`, `completed`, `error`, `blocked`
 - step authoring rules such as kebab-case step names and required sections in `stepN.md`
 
-`scripts/execute.py` then acts as the runtime contract that assumes this structure exists.
+`scripts/execute.py` and `scripts/harness.py` then act as runtime contracts that assume this structure exists.
 
 ### 3. The executor runs steps in order
 
@@ -68,6 +69,23 @@ The phase/step spec itself lives in `.agents/skills/harness-workflow/SKILL.md`. 
 - retries up to 3 times on failure
 - records `completed`, `error`, or `blocked` status
 - creates code and metadata commits separately
+
+### 3a. The interactive harness supports one live Codex session
+
+`scripts/harness.py` is for interactive Codex sessions where the current session is the only agent. It never runs `codex exec`; it only reports phase state, prints the next step prompt, runs deterministic checks, and records successful step transitions.
+
+Allowed commands:
+
+```bash
+python3 scripts/harness.py status <phase>
+python3 scripts/harness.py next <phase>
+python3 scripts/harness.py check <phase>
+python3 scripts/harness.py complete-step <phase> --step <N> --summary "<summary>"
+python3 scripts/harness.py fail <phase> --step <N> --message "<message>"
+python3 scripts/harness.py rollback <phase> --step <N>
+```
+
+Use this mode when you want Codex to stay in the current chat/session instead of spawning a separate executor process. Tracked phase JSON should only be updated for successful completion transitions; failure logs belong under ignored `.harness/runs/` paths.
 
 ### 4. Guardrails enforce discipline
 
@@ -83,7 +101,7 @@ The phase/step spec itself lives in `.agents/skills/harness-workflow/SKILL.md`. 
 ├── .codex/hooks/           # TDD and commit guardrails
 ├── .codex/rules/           # Command restrictions for Codex sessions
 ├── docs/                   # Project document templates for downstream repos
-├── scripts/                # Executor and tests
+├── scripts/                # Executor, interactive harness, and tests
 ├── AGENTS.md               # Project working-rules template
 ├── EXAMPLES.md             # Good/bad examples for agent behavior
 └── README*.md              # Framework documentation
@@ -174,6 +192,14 @@ python3 scripts/execute.py 0-mvp --push
 ```
 
 The executor will create or switch to a branch named `feat-<phase>`, run steps in order, retry failed steps, and update status fields in the phase index files.
+
+For an interactive Codex session, use the interactive harness instead:
+
+```bash
+python3 scripts/harness.py status 0-mvp
+python3 scripts/harness.py next 0-mvp
+python3 scripts/harness.py check 0-mvp
+```
 
 ## Minimal step example
 

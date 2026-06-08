@@ -72,6 +72,20 @@
 - CRITICAL: 구현 전 성공 기준을 검증 가능한 형태로 바꿀 것. 애매하면 질문하고, 추측으로 진행하지 말 것.
 - 커밋 메시지는 conventional commits 형식을 따를 것 (feat:, fix:, docs:, refactor:)
 
+## Interactive Harness Rule
+- CRITICAL: Codex interactive session 안에서 `codex exec`를 실행하지 말 것.
+- 현재 Codex 세션이 유일한 agent다. `scripts/harness.py`는 agent runner가 아니라 상태 머신/검증기다.
+- 허용되는 interactive harness 명령:
+  - `python3 scripts/harness.py status <phase>`
+  - `python3 scripts/harness.py next <phase>`
+  - `python3 scripts/harness.py check <phase>`
+  - `python3 scripts/harness.py complete-step <phase> --step <N> --summary "<summary>"`
+  - `python3 scripts/harness.py fail <phase> --step <N> --message "<message>"`
+  - `python3 scripts/harness.py rollback <phase> --step <N>`
+- 실패 stdout/stderr 또는 error metadata를 tracked phase JSON에 바로 기록하지 말 것.
+- 실패 로그는 `.harness/runs/` 아래 ignored path에만 기록한다.
+- tracked `phases/index.json`과 `phases/<phase>/index.json`은 성공적인 완료 상태 전환 때만 수정한다.
+
 ## 참고 예시
 - 좋은/나쁜 작업 예시는 `EXAMPLES.md`를 참고할 것.
 

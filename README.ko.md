@@ -8,6 +8,7 @@ AI/Codex 기반 개발을 위한 opinionated 하네스 프레임워크다.
 - phase/step 실행 워크플로우 (`phases/`)
 - TDD/커밋 가드레일 (`.codex/hooks`, `.codex/rules`)
 - 재시도, 컨텍스트 누적, 상태 추적을 담당하는 실행기 (`scripts/execute.py`)
+- 현재 Codex 세션에서 쓰는 interactive 하네스 (`scripts/harness.py`)
 
 목표는 AI 에이전트 기반 개발을 더 예측 가능하게 만드는 것이다. 즉, 추측 구현을 줄이고, 숨겨진 컨텍스트를 줄이고, 테스트 규율을 강화하고, 단계별 실행 흐름을 명확하게 만든다.
 
@@ -56,7 +57,7 @@ AI 에이전트가 레포 안에서 바로 작업하기 시작하면 보통 이�
 - 허용 상태값: `pending`, `completed`, `error`, `blocked`
 - step 이름 kebab-case 규칙과 `stepN.md` 필수 섹션
 
-그리고 `scripts/execute.py`가 이 구조를 전제로 실제 실행을 담당한다.
+그리고 `scripts/execute.py`와 `scripts/harness.py`가 이 구조를 전제로 실제 실행을 담당한다.
 
 ### 3. 실행기가 step을 순서대로 실행한다
 
@@ -68,6 +69,23 @@ AI 에이전트가 레포 안에서 바로 작업하기 시작하면 보통 이�
 - 실패 시 최대 3회 재시도한다
 - `completed`, `error`, `blocked` 상태를 기록한다
 - 코드 커밋과 메타데이터 커밋을 분리한다
+
+### 3a. interactive 하네스는 현재 Codex 세션을 지원한다
+
+`scripts/harness.py`는 현재 Codex 세션이 유일한 agent일 때 사용한다. 이 스크립트는 `codex exec`를 실행하지 않는다. phase 상태를 보여주고, 다음 step prompt를 출력하고, 결정적 검증 명령을 실행하고, 성공한 step 완료 전환만 기록한다.
+
+허용 명령:
+
+```bash
+python3 scripts/harness.py status <phase>
+python3 scripts/harness.py next <phase>
+python3 scripts/harness.py check <phase>
+python3 scripts/harness.py complete-step <phase> --step <N> --summary "<summary>"
+python3 scripts/harness.py fail <phase> --step <N> --message "<message>"
+python3 scripts/harness.py rollback <phase> --step <N>
+```
+
+별도 executor process를 띄우지 않고 현재 Codex 채팅/세션에서 이어서 작업하고 싶을 때 이 모드를 쓴다. tracked phase JSON은 성공적인 완료 전환 때만 수정하고, 실패 로그는 ignored path인 `.harness/runs/` 아래에만 둔다.
 
 ### 4. 가드레일이 규율을 강제한다
 
@@ -83,7 +101,7 @@ AI 에이전트가 레포 안에서 바로 작업하기 시작하면 보통 이�
 ├── .codex/hooks/           # TDD / commit 가드레일
 ├── .codex/rules/           # Codex 세션 명령 제한
 ├── docs/                   # downstream 프로젝트용 문서 템플릿
-├── scripts/                # 실행기와 테스트
+├── scripts/                # 실행기, interactive 하네스, 테스트
 ├── AGENTS.md               # 프로젝트 작업 규칙 템플릿
 ├── EXAMPLES.md             # 에이전트 작업 좋은/나쁜 예시
 └── README*.md              # 프레임워크 설명 문서
@@ -174,6 +192,14 @@ python3 scripts/execute.py 0-mvp --push
 ```
 
 실행기는 `feat-<phase>` 브랜치를 만들거나 전환하고, step을 순서대로 실행하고, 실패한 step은 재시도하고, phase 인덱스 상태를 갱신한다.
+
+현재 Codex 세션에서 직접 진행하려면 interactive 하네스를 사용한다.
+
+```bash
+python3 scripts/harness.py status 0-mvp
+python3 scripts/harness.py next 0-mvp
+python3 scripts/harness.py check 0-mvp
+```
 
 ## 최소 step 예시
 
