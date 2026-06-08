@@ -99,6 +99,31 @@ description: Use when working in a repository that follows the Harness phase/ste
 
 ### E. 실행
 
+#### E-1. Interactive Codex 세션
+
+현재 Codex 세션이 유일한 agent라면 `scripts/harness.py`만 사용한다. 이 모드는 `codex exec`를 실행하지 않는다.
+
+허용 명령:
+
+```bash
+python3 scripts/harness.py status <phase>
+python3 scripts/harness.py next <phase>
+python3 scripts/harness.py check <phase>
+python3 scripts/harness.py complete-step <phase> --step <N> --summary "<summary>"
+python3 scripts/harness.py fail <phase> --step <N> --message "<message>"
+python3 scripts/harness.py rollback <phase> --step <N>
+```
+
+원칙:
+
+- 현재 Codex 세션에서 직접 작업한다.
+- tracked `phases/index.json`과 `phases/<phase>/index.json`은 성공적인 완료 상태 전환 때만 수정한다.
+- 실패 stdout/stderr 또는 error metadata를 tracked phase JSON에 바로 기록하지 않는다.
+- 실패 로그는 `.harness/runs/` 아래 ignored path에만 기록한다.
+- 하네스/검증 명령이 오래 걸리거나 출력이 없어도 임의로 kill하지 말고 상태를 보고한 뒤 확인받는다.
+
+#### E-2. Executor 기반 실행
+
 ```bash
 python3 scripts/execute.py {task-name}
 python3 scripts/execute.py {task-name} --push
