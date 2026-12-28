@@ -1,6 +1,6 @@
-# MARKZZAM Codex Framework
+# MARKZZAM Agent Framework
 
-프로젝트마다 재사용하는 Claude Code·Codex 작업 지침과 문서 양식이다. 실행 코드나 특정 기술 스택을 제공하는 프레임워크는 아니다.
+Claude Code와 Codex가 여러 프로젝트에서 함께 쓰는 작업 지침과 문서 양식이다. 요구사항과 설계를 기록하고, 작업별 완료 조건에 따라 결과를 검증하는 방법을 정리한다.
 
 ## 적용 방법
 
@@ -25,6 +25,16 @@ UI 가이드, 조사, 실험, 운영 절차, 복합 실행 계획은 필요한 �
 
 ## 출처와 적용 범위
 
-선택 스킬 [workflow-orchestrator](.agents/skills/workflow-orchestrator/README.md)는 원본 v1.5.0을 그대로 포함한다. 다른 프로젝트에 복사할 때 스킬 폴더 전체와 [라이선스](docs/licenses/workflow-orchestrator-LICENSE)를 함께 가져간다. 세션 배정은 [skills_repo](https://github.com/jha0313/skills_repo)의 chief-of-staff-lite를 개인 스킬 폴더에 설치해 사용한다. 이 저장소에는 포함하지 않는다.
+선택 스킬 [workflow-orchestrator](.agents/skills/workflow-orchestrator/README.md)는 원본 v1.5.0을 그대로 포함한다. 다른 프로젝트에 복사할 때 스킬 폴더 전체와 [라이선스](docs/licenses/workflow-orchestrator-LICENSE)를 함께 가져간다.
 
-[harness_framework](https://github.com/jha0313/harness_framework/tree/main/docs)를 참고해 이 프레임워크에 맞게 문서별 역할을 정리했다. 참고 저장소의 제품 요구사항·구현 경과·명령·기술 선택은 포함하지 않는다.
+### 실밸개발자(Jae Ha)
+
+- [Chief of Staff 영상](https://www.youtube.com/watch?v=dKahIpCWuhg)에서 리드와 작업자가 역할을 나눠 작업을 배정하고 결과를 보고하는 방식을 참고했다.
+- [공개 스킬 모음](https://github.com/jha0313/skills_repo)에서 workflow-orchestrator를 가져왔다. 세션 배정에 쓰는 chief-of-staff-lite는 별도로 설치한다.
+- [문서 양식](https://github.com/jha0313/harness_framework)을 참고해 요구사항, 설계 결정, 작업 기록을 각각 PRD, ADR, task로 나눴다.
+- [워크플로우 플레이북](https://github.com/jha0313/agentic-workflow-playbook)을 참고해 task에서 검증 계획과 실제 결과를 구분했다.
+
+### 완료 조건과 설계 수정
+
+- Claude Code를 만든 Boris Cherny의 [X 글과 답글](https://x.com/bcherny/status/2135821781680509089)을 참고해 작업 전에 완료 조건을 적고 같은 목록으로 검증하도록 했다.
+- 투쏠ㅣAI 에이전트의 [Boris Cherny 글 해설 영상](https://www.youtube.com/watch?v=fOGqI9ghe1U)을 참고해 요구사항이나 설계의 오류가 확인되면 코드보다 관련 문서를 먼저 수정하도록 했다.
