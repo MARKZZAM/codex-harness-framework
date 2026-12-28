@@ -5,7 +5,7 @@
 
 ## 범위와 완료 조건
 
-기존 Herdr판 한 파일을 원제작자의 배포 폴더 전체로 교체한다. 원본 파일과 라이선스가 지정 커밋과 일치하고 [Herdr 사용법](../../.agents/skills/workflow-orchestrator/references/herdr-codex.md)의 읽기 전용 배정 예시에서 실제 회신을 확인하면 완료한다.
+기존 Herdr판 한 파일을 원제작자의 배포 폴더 전체로 교체한다. 원본 파일과 라이선스가 지정 커밋과 일치하고 [Herdr 사용법](https://github.com/MARKZZAM/codex-harness-framework/blob/6d2b96d/.agents/skills/workflow-orchestrator/references/herdr-codex.md)의 읽기 전용 배정 예시에서 실제 회신을 확인하면 완료한다.
 
 ## 실제 검증
 
