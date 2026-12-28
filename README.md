@@ -27,4 +27,4 @@ UI 가이드, 조사, 실험, 운영 절차, 복합 실행 계획은 필요한 �
 
 선택 스킬 [workflow-orchestrator](.agents/skills/workflow-orchestrator/README.md)는 원본 v1.5.0을 그대로 포함한다. 다른 프로젝트에 복사할 때 스킬 폴더 전체와 [라이선스](docs/licenses/workflow-orchestrator-LICENSE)를 함께 가져간다. 세션 배정은 [skills_repo](https://github.com/jha0313/skills_repo)의 chief-of-staff-lite를 개인 스킬 폴더에 설치해 사용한다. 이 저장소에는 포함하지 않는다.
 
-문서 역할은 [harness_framework](https://github.com/jha0313/harness_framework/tree/main/docs), task·handoff 운영은 [qooqoo-1pc 문서 기준](https://github.com/MARKZZAM/qooqoo-1pc/blob/main/docs/README.md)을 참고해 이 프레임워크용으로 정리했다. 참고 저장소의 제품 요구사항·구현 경과·명령·기술 선택은 포함하지 않는다.
+[harness_framework](https://github.com/jha0313/harness_framework/tree/main/docs)를 참고해 이 프레임워크에 맞게 문서별 역할을 정리했다. 참고 저장소의 제품 요구사항·구현 경과·명령·기술 선택은 포함하지 않는다.
