@@ -1,6 +1,6 @@
 # MARKZZAM Agent Framework
 
-Claude Code와 Codex가 여러 프로젝트에서 함께 쓰는 작업 지침과 문서 양식이다. 요구사항과 설계를 기록하고, 작업별 완료 조건에 따라 결과를 검증하는 방법을 정리한다.
+Claude Code와 Codex가 여러 프로젝트에서 함께 쓰는 작업 지침과 문서 양식이다. 요구사항과 설계를 기록하고, 작업별 완료 조건에 따라 결과를 검증하는 방법을 정리한다. 실행 코드나 특정 기술 스택을 제공하는 프레임워크는 아니다.
 
 ## 적용 방법
 
@@ -32,9 +32,9 @@ UI 가이드, 조사, 실험, 운영 절차, 복합 실행 계획은 필요한 �
 - [Chief of Staff 영상](https://www.youtube.com/watch?v=dKahIpCWuhg)에서 리드와 작업자가 역할을 나눠 작업을 배정하고 결과를 보고하는 방식을 참고했다.
 - [공개 스킬 모음](https://github.com/jha0313/skills_repo)에서 workflow-orchestrator를 가져왔다. 세션 배정에 쓰는 chief-of-staff-lite는 별도로 설치한다.
 - [문서 양식](https://github.com/jha0313/harness_framework)을 참고해 요구사항(PRD), 구조(ARCHITECTURE), 설계 결정(ADR)을 기록하는 문서의 역할을 정리했다. 참고 저장소의 제품 요구사항·구현 경과·명령·기술 선택은 포함하지 않는다.
-- [워크플로우 플레이북](https://github.com/jha0313/agentic-workflow-playbook)에서 스펙을 체크리스트로 만들어 검증 기준으로 쓰고, 외부 검증에서 반려되면 스펙으로 돌아가 재검토하는 방식을 참고했다.
+- [워크플로우 플레이북](https://github.com/jha0313/agentic-workflow-playbook)을 바탕으로 두 규칙을 정했다. 작업 전에 완료 조건을 체크리스트로 작성해 검증 기준으로 쓴다. 외부 검증에서 반려되면 스펙을 재검토하고, 요구사항이나 설계 오류가 확인되면 코드보다 스펙을 먼저 고친다.
 
-### 완료 조건과 설계 수정
+### Boris Cherny와 해설 영상
 
-- Claude Code를 만든 Boris Cherny의 [X 글과 답글](https://x.com/bcherny/status/2135821781680509089)은 완료 조건을 체크리스트로 검증하는 규칙과 요구사항이나 설계 오류가 확인되면 코드보다 스펙을 먼저 수정하는 규칙을 정할 때 참고했다.
-- 투쏠ㅣAI 에이전트의 [Boris Cherny 글 해설 영상](https://www.youtube.com/watch?v=fOGqI9ghe1U)은 위 X 글을 설명한다.
+- Claude Code를 만든 Boris Cherny의 [X 글과 답글](https://x.com/bcherny/status/2135821781680509089)에서 에이전트에게 전체 과정을 끝까지 직접 시험할 방법을 제공하고 예외 상황까지 실제로 확인하게 하는 검증 방식을 참고했다.
+- 투쏠ㅣAI 에이전트의 [Boris Cherny 글 해설 영상](https://www.youtube.com/watch?v=fOGqI9ghe1U)은 X 원문을 이해하고 해설과 원문을 대조하는 데 활용했다.
