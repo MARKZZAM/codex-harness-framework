@@ -31,10 +31,10 @@ UI 가이드, 조사, 실험, 운영 절차, 복합 실행 계획은 필요한 �
 
 - [Chief of Staff 영상](https://www.youtube.com/watch?v=dKahIpCWuhg)에서 리드와 작업자가 역할을 나눠 작업을 배정하고 결과를 보고하는 방식을 참고했다.
 - [공개 스킬 모음](https://github.com/jha0313/skills_repo)에서 workflow-orchestrator를 가져왔다. 세션 배정에 쓰는 chief-of-staff-lite는 별도로 설치한다.
-- [문서 양식](https://github.com/jha0313/harness_framework)을 참고해 요구사항, 설계 결정, 작업 기록을 각각 PRD, ADR, task로 나눴다.
-- [워크플로우 플레이북](https://github.com/jha0313/agentic-workflow-playbook)을 참고해 task에서 검증 계획과 실제 결과를 구분했다.
+- [문서 양식](https://github.com/jha0313/harness_framework)을 참고해 요구사항(PRD), 구조(ARCHITECTURE), 설계 결정(ADR)을 기록하는 문서의 역할을 정리했다. 참고 저장소의 제품 요구사항·구현 경과·명령·기술 선택은 포함하지 않는다.
+- [워크플로우 플레이북](https://github.com/jha0313/agentic-workflow-playbook)에서 스펙을 체크리스트로 만들어 검증 기준으로 쓰고, 외부 검증에서 반려되면 스펙으로 돌아가 재검토하는 방식을 참고했다.
 
 ### 완료 조건과 설계 수정
 
-- Claude Code를 만든 Boris Cherny의 [X 글과 답글](https://x.com/bcherny/status/2135821781680509089)을 참고해 작업 전에 완료 조건을 적고 같은 목록으로 검증하도록 했다.
-- 투쏠ㅣAI 에이전트의 [Boris Cherny 글 해설 영상](https://www.youtube.com/watch?v=fOGqI9ghe1U)을 참고해 요구사항이나 설계의 오류가 확인되면 코드보다 관련 문서를 먼저 수정하도록 했다.
+- Claude Code를 만든 Boris Cherny의 [X 글과 답글](https://x.com/bcherny/status/2135821781680509089)은 완료 조건을 체크리스트로 검증하는 규칙과 요구사항이나 설계 오류가 확인되면 코드보다 스펙을 먼저 수정하는 규칙을 정할 때 참고했다.
+- 투쏠ㅣAI 에이전트의 [Boris Cherny 글 해설 영상](https://www.youtube.com/watch?v=fOGqI9ghe1U)은 위 X 글을 설명한다.
